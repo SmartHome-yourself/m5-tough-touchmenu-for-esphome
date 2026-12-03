@@ -8,7 +8,7 @@ from esphome.core import CORE
 try:
     from esphome.components.esp32 import include_builtin_idf_component
 
-    # M5GFX: Bus_Parallel8 → driver/i2s.h; Bus_EPD → esp_lcd (excluded by default in ESPHome 2026.2+)
+    # M5GFX@0.3.1: Bus_Parallel8 → driver/i2s.h; Bus_EPD → esp_lcd (excluded by default in ESPHome 2026.2+)
     include_builtin_idf_component("driver")
     include_builtin_idf_component("esp_lcd")
 except ImportError:
