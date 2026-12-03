@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import esphome.codegen as cg
 import esphome.config_validation as cv
 # import voluptuous as vol
@@ -8,7 +10,7 @@ from esphome.core import CORE
 try:
     from esphome.components.esp32 import include_builtin_idf_component
 
-    # M5GFX: Bus_Parallel8 → driver/i2s.h; Bus_EPD → esp_lcd (excluded by default in ESPHome 2026.2+)
+    # M5GFX@0.3.1: Bus_Parallel8 → driver/i2s.h; Bus_EPD → esp_lcd (excluded by default in ESPHome 2026.2+)
     include_builtin_idf_component("driver")
     include_builtin_idf_component("esp_lcd")
 except ImportError:
@@ -87,6 +89,10 @@ async def to_code(config):
         include_builtin_idf_component("esp_lcd")
     except ImportError:
         pass
+
+    # Registry M5Unified@0.3.1 + in-repo isfinite patch (no SHYS M5Unified fork).
+    patch_script = Path(__file__).resolve().parent / "pio_patch_m5unified_isfinite.py"
+    cg.add_platformio_option("extra_scripts", [f"pre:{patch_script}"])
 
     # Passwort-Persistenz in shys_m5_tough.h via EEPROM.h (selective Arduino compilation ab 2026.2)
     if CORE.is_esp32 and CORE.using_arduino:

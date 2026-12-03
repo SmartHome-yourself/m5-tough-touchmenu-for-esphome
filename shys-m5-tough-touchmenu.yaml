@@ -15,8 +15,9 @@ esphome:
     
   platformio_options:
     lib_deps:
-      - m5stack/M5Unified@0.2.14
-      - m5stack/M5GFX@0.2.20
+      # M5Unified 0.3.1; isfinite-Fix via components/shys_m5_tough/pio_patch_m5unified_isfinite.py
+      - m5stack/M5Unified@0.3.1
+      - m5stack/M5GFX@0.3.1
 
   on_boot:
     priority: 0
