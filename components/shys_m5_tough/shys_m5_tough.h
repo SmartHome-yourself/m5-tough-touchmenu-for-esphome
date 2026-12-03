@@ -360,6 +360,7 @@ namespace esphome
 
         case SCREEN_OFF:
           M5.Display.fillRect(0, 0, 240, 320, TFT_BLACK);
+          [[fallthrough]];
         default:
           showPwdInput();
         }
