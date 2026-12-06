@@ -15,9 +15,11 @@ esphome:
     
   platformio_options:
     lib_deps:
+      # Bare registry names (M5Unified/M5GFX[/M5Dial]) match vendor library.json deps;
+      # owner/name form duplicates nodes under ESPHome native IDF (SCH-366).
       # M5Unified 0.3.1; isfinite-Fix via patch_m5unified_isfinite (PIO + native IDF)
-      - m5stack/M5Unified@0.3.1
-      - m5stack/M5GFX@0.3.1
+      - M5Unified@0.3.1
+      - M5GFX@0.3.1
 
   on_boot:
     priority: 0
